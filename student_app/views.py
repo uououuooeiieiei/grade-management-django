@@ -7,10 +7,10 @@ def _sidebar_context():
     return {"students": Student.objects.all().order_by("id")}
 
 
-def calculate_grade(avg_score):
-    if avg_score >= 80:
+def calculate_grade(score):
+    if score >= 80:
         return "A"
-    if avg_score >= 60:
+    if score >= 60:
         return "B"
     return "C"
 
@@ -39,7 +39,7 @@ def student_detail_view(request, student_id):
                     "subject_name": subject.name,
                     "score": score_obj.score,
                     "avg_score": avg_score,
-                    "grade": calculate_grade(avg_score),
+                    "grade": calculate_grade(score_obj.score),
                 }
             )
 
