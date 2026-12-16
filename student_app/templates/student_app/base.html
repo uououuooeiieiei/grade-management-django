@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>학생 성적관리 시스템</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 220px;
+            border-right: 2px solid #4472c4;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #fff;
+        }
+        .nav-btn {
+            display: block;
+            background: #4472c4;
+            color: #fff;
+            text-align: center;
+            padding: 14px 0;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-btn:hover { background: #335899; }
+        .student-list {
+            flex: 1;
+            list-style: none;
+            text-align: center;
+            padding: 14px 0;
+            overflow-y: auto;
+        }
+        .student-list li { margin: 8px 0; }
+        .student-list a {
+            text-decoration: none;
+            color: #111;
+            font-size: 18px;
+        }
+        .student-list a:hover, .student-list a.active {
+            color: #4472c4;
+            font-weight: bold;
+        }
+        .content { flex: 1; padding: 36px; }
+        table {
+            width: 75%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        th {
+            background: #4472c4;
+            color: #fff;
+            padding: 10px;
+            border: 1px solid #fff;
+        }
+        td {
+            background: #e9edf4;
+            padding: 10px;
+            border: 1px solid #fff;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="{% url 'subject_manage' %}" class="nav-btn">수강과목관리</a>
+        <ul class="student-list">
+            {% for student in students %}
+                <li>
+                    <a href="{% url 'student_detail' student.id %}"
+                       class="{% if selected_student and selected_student.id == student.id %}active{% endif %}">
+                        {{ student.name }}
+                    </a>
+                </li>
+            {% empty %}
+                <li>학생 없음</li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'student_create' %}" class="nav-btn">학생정보관리</a>
+    </aside>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

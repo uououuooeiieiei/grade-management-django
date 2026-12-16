@@ -1,0 +1,32 @@
+{% extends "student_app/base.html" %}
+{% block content %}
+<form method="post" style="margin-bottom: 28px;">
+    {% csrf_token %}
+    <div style="margin-bottom: 10px;">
+        <input type="text" name="name" placeholder="Subject Name" required style="padding:8px; width:220px;">
+        <button type="submit" style="padding:8px 16px; cursor:pointer;">Save</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" name="professor" placeholder="담당교수" style="padding:6px; width:140px;">
+        <input type="text" name="textbook" placeholder="교재명" style="padding:6px; width:180px;">
+        <input type="text" name="class_time" placeholder="수업시간" style="padding:6px; width:160px;">
+    </div>
+</form>
+
+<ul style="font-size:20px; line-height:2.2; margin-left:24px;">
+    {% for subject in subjects %}
+    <li>
+        <span style="display:inline-block; width:240px;">{{ subject.name }}</span>
+        <a href="{% url 'subject_detail' subject.id %}" style="margin-right:16px;">view.</a>
+        <form method="post" action="{% url 'subject_delete' subject.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="background:none; border:none; color:#c00; font-size:18px; cursor:pointer; text-decoration:underline;">
+                Delete
+            </button>
+        </form>
+    </li>
+    {% empty %}
+    <li>등록된 과목이 없습니다.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

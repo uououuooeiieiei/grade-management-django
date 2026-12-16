@@ -1,0 +1,11 @@
+{% extends "student_app/base.html" %}
+{% block content %}
+<h2 style="margin-bottom:18px;">과목 상세 정보</h2>
+<table>
+    <tr><th style="width:160px;">과목명</th><td>{{ subject.name }}</td></tr>
+    <tr><th>담당교수</th><td>{{ subject.professor }}</td></tr>
+    <tr><th>교재명</th><td>{{ subject.textbook }}</td></tr>
+    <tr><th>수업시간</th><td>{{ subject.class_time }}</td></tr>
+</table>
+<a href="{% url 'subject_manage' %}">목록으로 돌아가기</a>
+{% endblock %}

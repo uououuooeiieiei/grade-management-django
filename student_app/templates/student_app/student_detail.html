@@ -1,0 +1,50 @@
+{% extends "student_app/base.html" %}
+{% block content %}
+<table>
+    <thead>
+        <tr>
+            <th>학번</th>
+            <th>이름</th>
+            <th>학과</th>
+            <th>성별</th>
+            <th>성적</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ selected_student.student_id }}</td>
+            <td>{{ selected_student.name }}</td>
+            <td>{{ selected_student.department }}</td>
+            <td>{{ selected_student.gender }}</td>
+            <td><a href="?show_scores=true">선택</a></td>
+        </tr>
+    </tbody>
+</table>
+
+{% if show_scores %}
+<table>
+    <thead>
+        <tr>
+            <th>과목</th>
+            <th>성적</th>
+            <th>과목평균</th>
+            <th>학점</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in score_rows %}
+        <tr>
+            <td>{{ row.subject_name }}</td>
+            <td>{{ row.score }}</td>
+            <td>{{ row.avg_score }}</td>
+            <td><strong>{{ row.grade }}</strong></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">등록된 과목이 없습니다.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
